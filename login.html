@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Otieno Onyango — Logistics & Clearing Professional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0b74de;
+      --primary-dark: #095bb3;
+      --secondary: #8b5cf6;
+      --accent: #0ea5e9;
+      --muted: #6b7280;
+      --light: #f7f9fb;
+      --dark: #0f172a;
+      --card: #ffffff;
+      --success: #10b981;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    }
+
+    .header {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 36px;
+      box-shadow: 0 8px 20px rgba(11, 116, 222, 0.3);
+      flex-shrink: 0;
+    }
+
+    .header-content {
+      flex: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      display: inline-block;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      color: white;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(11, 116, 222, 0.2);
+    }
+
+    .lead {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .row {
+      display: flex;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 16px;
+      color: var(--primary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 i {
+      color: var(--accent);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      background: linear-gradient(to right, #eef6ff, #f0f9ff);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid rgba(11, 116, 222, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .skill:hover {
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(11, 116, 222, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(11, 116, 222, 0.4);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--primary);
+      padding-left: 20px;
+      margin-left: 8px;
+    }
+
+    .timeline-item {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      left: -27px;
+      top: 6px;
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .timeline-date {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ref {
+      background: #f8fbff;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .ref:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 4px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .row {
+        flex-direction: column;
+      }
+      
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .header-content {
+        width: 100%;
+      }
+      
+      .contact {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      
+      .btn-container {
+        margin-top: 16px;
+        text-align: center;
+      }
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f9ff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="avatar">MO</div>
+        <div class="header-content">
+          <h1>Michael Otieno Onyango</h1>
+          <div class="title">
+            <span class="chip">Logistics & Clearing Assistant</span>
+          </div>
+          <p class="lead">Detail-oriented professional with expertise in customs documentation and freight coordination</p>
+          <div class="contact">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              Kendu Bay, Homa Bay County
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              +254 798 618 595
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              onyangom87@gmail.com
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        <div class="btn-container">
+          <a class="btn" href="#" download>
+            <i class="fas fa-download"></i> Download CV
+          </a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <section class="section">
+            <h2><i class="fas fa-user"></i> Professional Summary</h2>
+            <p>Motivated and adaptable professional with hands-on experience in <strong>clearing and forwarding</strong>. Strong documentation and coordination skills with the ability to support operations under tight deadlines. Excellent communicator who thrives in team environments and continuously seeks to learn and improve processes.</p>
+          </section>
+
+          <section class="section">
+            <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>Caribbean Freight Ltd</strong> — Clearing & Forwarding Assistant
+                <div class="timeline-date"><i class="far fa-calendar"></i> July 2019 – September 2020</div>
+                <ul>
+                  <li>Assisted in customs clearance documentation and coordination of freight logistics.</li>
+                  <li>Supported senior staff in data entry, manifest processing, and shipment tracking.</li>
+                  <li>Maintained accurate client and shipment records ensuring timely filing.</li>
+                  <li>Learned import/export procedures and port operations in Kenya.</li>
+                </ul>
+              </div>
+            </div>
+
+             <div class="timeline">
+              <div class="timeline-item">
+                <strong>Iris Port Convayors Ltd</strong> — Clearing & Forwarding Agent
+                <div class="timeline-date"><i class="far fa-calendar"></i> August 2022 – present</div>
+                <ul>
+                  <li>Did customs clearance documentation and coordination of freight logistics.</li>
+                  <li>Performed data entry, manifest processing, and shipment tracking.</li>
+                  <li>Maintained accurate client and shipment records ensuring timely filing.</li>
+                  <li>Extended experience import/export procedures and port operations in Kenya.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="timeline">
+                 <div class="timeline-item">
+                <strong>Certificate in Electrical Installation(NITA) — Mawego Technical Training Institute </strong>
+                <div class="timeline-date"><i class="far fa-calendar"></i>January 2021 – December 2021</div>
+              </div>
+              <div class="timeline-item">
+                <strong>KCSE — Kobala Mixed Secondary School</strong>
+                <div class="timeline-date"><i class="far fa-calendar"></i> 2015 – 2018</div>
+              </div>
+              <div class="timeline-item">
+                <strong>KCPE — Konyach Primary School</strong>
+                <div class="timeline-date"><i class="far fa-calendar"></i> 2006 – 2014</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2><i class="fas fa-certificate"></i> Certifications</h2>
+            <div class="badge"><i class="fas fa-check-circle"></i> Kenya Revenue Authority (KRA) PIN — Active</div>
+            <div class="badge"><i class="fas fa-check-circle"></i> Police Clearance Certificate (DCI) — Issued June 2019</div>
+          </section>
+        </div>
+
+        <aside class="col" style="max-width: 380px">
+          <div style="position: sticky; top: 24px">
+            <section class="card section">
+              <h2><i class="fas fa-tools"></i> Core Skills</h2>
+              <div class="skills">
+                <div class="skill">Logistics & Documentation</div>
+                <div class="skill">Customer Service</div>
+                <div class="skill">Time Management</div>
+                <div class="skill">Communication</div>
+                <div class="skill">Problem Solving</div>
+                <div class="skill">MS Office</div>
+                <div class="skill">Record Keeping</div>
+                <div class="skill">Team Collaboration</div>
+              </div>
+            </section>
+
+            <section class="card section">
+              <h2><i class="fas fa-user-check"></i> Personal Attributes</h2>
+              <ul>
+                <li>Honest & Hardworking</li>
+                <li>Disciplined & Ethical</li>
+                <li>Fast Learner</li>
+                <li>Team Player</li>
+                <li>Detail-Oriented</li>
+                <li>Adaptable</li>
+              </ul>
+            </section>
+
+            <section class="card section">
+              <h2><i class="fas fa-heart"></i> Hobbies & Interests</h2>
+              <div class="skills">
+                <div class="skill">Reading</div>
+                <div class="skill">Football</div>
+                <div class="skill">Travel</div>
+                <div class="skill">Socializing</div>
+              </div>
+            </section>
+
+            <section class="card section">
+              <h2><i class="fas fa-users"></i> Referees</h2>
+              <div class="ref">
+                <strong>Mr. George Oburu</strong><br>
+                Assistant Chief, Kobala Sub-location<br>
+                <i class="fas fa-phone"></i> 0725 227 267
+              </div>
+              <div class="ref">
+                <strong>Mr. Sylvester Mutunga</strong><br>Operations Manager,
+                Caribbean Freight Ltd<br>
+                <i class="fas fa-phone"></i> 0703 467 180
+              </div>
+              <div class="ref">
+                <strong>Mr. Edger Juma</strong><br>Operations Manager,
+                Iris Port Convayors Ltd<br>
+                <i class="fas fa-phone"></i> 0703 467 180
+              </div>
+              <div class="ref">
+                <strong>Mr. James Otira</strong><br>Brother<br>
+                <i class="fas fa-phone"></i> 0712 992 710
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        Built with care • Updated: October 25, 2025
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Simple animation for elements when they come into view
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.card, .skill, .ref');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      cards.forEach(card => {
+        card.style.opacity = 0;
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>
